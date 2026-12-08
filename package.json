@@ -1,0 +1,92 @@
+{
+  "name": "quick-create",
+  "displayName": "Quick Create",
+  "description": "Create files, folders and any missing parent folders from the Explorer with one prompt. Type user/user.routes.js and get both.",
+  "version": "0.0.1",
+  "publisher": "sushantshrestha",
+  "license": "MIT",
+  "icon": "icon.png",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Sushantstha2025/quick-create"
+  },
+  "engines": {
+    "vscode": "^1.80.0"
+  },
+  "categories": [
+    "Other"
+  ],
+  "keywords": [
+    "file",
+    "folder",
+    "explorer",
+    "create",
+    "new file",
+    "shortcut",
+    "path"
+  ],
+  "main": "./extension.js",
+  "activationEvents": [],
+  "contributes": {
+    "commands": [
+      {
+        "command": "quickCreate.create",
+        "title": "Quick Create: New File or Folder"
+      },
+      {
+        "command": "quickCreate.createFromPath",
+        "title": "Quick Create: New From Full Path"
+      },
+      {
+        "command": "quickCreate.configureKeys",
+        "title": "Quick Create: Change Keyboard Shortcuts"
+      }
+    ],
+    "configuration": {
+      "title": "Quick Create",
+      "properties": {
+        "quickCreate.singleKeyShortcuts": {
+          "type": "boolean",
+          "default": false,
+          "markdownDescription": "Enable single-key shortcuts in the Explorer: `F` = new file/folder, `R` = new from full path. Off by default because it replaces the Explorer's type-to-search for those letters. To use different keys, run **Quick Create: Change Keyboard Shortcuts**."
+        }
+      }
+    },
+    "keybindings": [
+      {
+        "command": "quickCreate.create",
+        "key": "ctrl+alt+n",
+        "mac": "cmd+alt+n",
+        "when": "filesExplorerFocus && !inputFocus"
+      },
+      {
+        "command": "quickCreate.createFromPath",
+        "key": "ctrl+alt+shift+n",
+        "mac": "cmd+alt+shift+n",
+        "when": "filesExplorerFocus && !inputFocus"
+      },
+      {
+        "command": "quickCreate.create",
+        "key": "f",
+        "when": "config.quickCreate.singleKeyShortcuts && filesExplorerFocus && !inputFocus"
+      },
+      {
+        "command": "quickCreate.createFromPath",
+        "key": "r",
+        "when": "config.quickCreate.singleKeyShortcuts && filesExplorerFocus && !inputFocus"
+      }
+    ],
+    "menus": {
+      "explorer/context": [
+        {
+          "command": "quickCreate.create",
+          "group": "2_workspace@1"
+        },
+        {
+          "command": "quickCreate.createFromPath",
+          "group": "2_workspace@2"
+        }
+      ]
+    }
+  }
+}
