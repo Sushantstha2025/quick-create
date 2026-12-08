@@ -1,6 +1,6 @@
 {
-  "name": "quick-create",
-  "displayName": "Quick Create",
+  "name": "quick-create-explorer",
+  "displayName": "Quick Create: Files & Folders",
   "description": "Create files, folders and any missing parent folders from the Explorer with one prompt. Type user/user.routes.js and get both.",
   "version": "0.0.1",
   "publisher": "sushantshrestha",
